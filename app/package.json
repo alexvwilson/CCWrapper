@@ -1,0 +1,57 @@
+{
+  "name": "ccwrapper-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Electron desktop app for CCWrapper — a GUI for Claude Code",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "concurrently -n next,electron \"next dev renderer\" \"wait-on http://localhost:3000 && electron .\"",
+    "build:next": "next build renderer",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "build": "npm run build:next && npm run build:electron",
+    "start": "npm run build && electron .",
+    "pack": "npm run build && electron-builder"
+  },
+  "dependencies": {
+    "ccwrapper": "file:..",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "next": "^15.3.1",
+    "react-markdown": "^10.1.0",
+    "electron-serve": "^2.1.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "concurrently": "^9.1.2",
+    "electron": "^35.2.1",
+    "electron-builder": "^26.0.12",
+    "typescript": "^5.8.3",
+    "wait-on": "^8.0.3"
+  },
+  "build": {
+    "appId": "com.ccwrapper.app",
+    "productName": "CCWrapper",
+    "files": [
+      "dist-electron/**/*",
+      "renderer/out/**/*"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "mac": {
+      "target": ["dmg"],
+      "category": "public.app-category.developer-tools"
+    },
+    "win": {
+      "target": ["nsis", "portable"]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false
+    },
+    "linux": {
+      "target": ["AppImage"]
+    }
+  }
+}

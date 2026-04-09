@@ -1,0 +1,29 @@
+{
+  "name": "ccwrapper",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "demo": "npx tsx src/cli/demo.ts",
+    "test": "echo \"No tests yet\" && exit 0"
+  },
+  "keywords": [
+    "claude",
+    "claude-code",
+    "wrapper",
+    "gui"
+  ],
+  "author": "",
+  "license": "MIT",
+  "description": "A GUI-friendly wrapper around Claude Code's Agent SDK",
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.2.92"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.2",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.2"
+  }
+}
